@@ -1,23 +1,21 @@
-provider "aws" {
-    region = "us-east-1"
-    default_tags {
-        tags = {
-            Name = "security-group-setup"
-            Enviroment = "traffic-control"
-        }
-    }
-}
-
 resource "aws_security_group" "my_security_group" {
     name = "my-sg"
     description = "security group for my instances"
-    vpc_id = aws_vpc.temp.vpc.id
+    vpc_id = aws_vpc.temp_vpc.id
 
     # INBOUND RULES
     ingress {
         description = "Allow SSH"
         from_port = 22
         to_port = 22
+        protocol = "tcp"
+        cidr_blocks = ["0.0.0.0/0"]
+    }
+
+    ingress {
+        description = "allow http"
+        from_port = 80
+        to_port = 80
         protocol = "tcp"
         cidr_blocks = ["0.0.0.0/0"]
     }

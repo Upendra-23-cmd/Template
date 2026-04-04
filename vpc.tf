@@ -1,13 +1,3 @@
-provider "aws" {
-    region = "us-east-1"
-    default_tags {
-        tags = {
-            Name = "vpc-setup"
-            Enviroment = "horizontal-scaling"
-        }
-    }
-}
-
 resource "aws_vpc" "temp_vpc" {
     cidr_block = "10.0.0.0/16"
     tags = {
@@ -33,7 +23,7 @@ resource "aws_internet_gateway" "temp_igw" {
 
 resource "aws_route_table" "temp_route" {
     vpc_id = aws_vpc.temp_vpc.id
-    route = {
+    route {
         cidr_block = "0.0.0.0/0"
         gateway_id = aws_internet_gateway.temp_igw.id
     }

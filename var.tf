@@ -1,7 +1,7 @@
 variable "ami_id" {
     description = " The AMI ID to use for the ec2 instance"
     type        = string
-    default    = "ami-0c94855ba95c71c99"
+   
 }
 
 variable "instance_type" {
